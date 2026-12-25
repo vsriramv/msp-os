@@ -1,0 +1,23 @@
+[package]
+name = "msp-os"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+mspm0l2228-hal = {git = "https://github.com/vsriramv/mspm0l2228-hal/", branch = "main"}
+cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7.5"
+cortex-m-semihosting = "0.5.0"
+embedded-hal = "1.0.0"
+panic-halt = "1.0.0"
+sample-process = {path = "sample-process"}
+
+[[bin]]
+name = "msp-os"
+path = "src/main.rs"
+test = false
+bench = false
+
+[workspace]
+members = ["sample-process"]
+resolver = "2"
